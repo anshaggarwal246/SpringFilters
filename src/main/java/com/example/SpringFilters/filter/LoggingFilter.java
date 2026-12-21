@@ -1,6 +1,8 @@
 package com.example.SpringFilters.filter;
 
 import jakarta.servlet.*;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -12,10 +14,21 @@ public class LoggingFilter implements Filter {
     public void doFilter(ServletRequest servletRequest,
                          ServletResponse servletResponse,
                          FilterChain filterChain) throws IOException, ServletException {
-        System.out.println("req entered");
+
+        HttpServletRequest httpServletRequest =
+                (HttpServletRequest) servletRequest;
+        HttpServletResponse httpServletResponse =
+                (HttpServletResponse) servletResponse;
+
+        //request
+        System.out.println("request : " +
+                httpServletRequest.getMethod() +
+                httpServletRequest.getRequestURI());
 
         filterChain.doFilter(servletRequest, servletResponse);
 
-        System.out.println("req return");
+        //response
+        System.out.println(httpServletResponse.getStatus());
+
     }
 }
