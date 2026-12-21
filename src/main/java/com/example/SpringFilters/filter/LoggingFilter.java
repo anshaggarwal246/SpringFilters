@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.util.UUID;
 
-@Component
+//@Component
 public class LoggingFilter implements Filter {
 
     @Override
@@ -31,13 +31,17 @@ public class LoggingFilter implements Filter {
                 httpServletRequest.getMethod() +
                 httpServletRequest.getRequestURI());
 
-        filterChain.doFilter(servletRequest, servletResponse);
+        try {
+            filterChain.doFilter(servletRequest, servletResponse);
+        } finally {
+            long duration = System.currentTimeMillis() - startTime;
 
-        long duration = System.currentTimeMillis() - startTime;
+            //response
+            System.out.println(httpServletResponse.getStatus());
+            System.out.println("response time: " + duration);
 
-        //response
-        System.out.println(httpServletResponse.getStatus());
-        System.out.println("response time: " + duration);
+        }
+
 
     }
 }

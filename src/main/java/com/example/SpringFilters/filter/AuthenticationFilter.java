@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.util.logging.LogRecord;
 
-//@Component
+@Component
 public class AuthenticationFilter implements Filter {
 
     @Override
@@ -22,9 +22,19 @@ public class AuthenticationFilter implements Filter {
                 (HttpServletResponse) servletResponse;
 
         String token = httpServletRequest.getHeader("token");
-        if(token == null || !token.equals("12345"))
-        {
+        String apiKey = httpServletRequest.getHeader("x-api-key");
+        if (token == null || !token.equals("12345")) {
             httpServletResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            return;
+        }
+
+        if (apiKey == null || !apiKey.equals("secret")) {
+            httpServletResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+
+            httpServletResponse.setContentType("application/json");
+            httpServletResponse.getWriter().write(
+                    "{\"message\": \"invalid api key\"}"
+            );
             return;
         }
 
