@@ -15,6 +15,7 @@ public class LoggingFilter implements Filter {
     public void doFilter(ServletRequest servletRequest,
                          ServletResponse servletResponse,
                          FilterChain filterChain) throws IOException, ServletException {
+        long startTime = System.currentTimeMillis();
 
         HttpServletRequest httpServletRequest =
                 (HttpServletRequest) servletRequest;
@@ -32,8 +33,11 @@ public class LoggingFilter implements Filter {
 
         filterChain.doFilter(servletRequest, servletResponse);
 
+        long duration = System.currentTimeMillis() - startTime;
+
         //response
         System.out.println(httpServletResponse.getStatus());
+        System.out.println("response time: " + duration);
 
     }
 }
