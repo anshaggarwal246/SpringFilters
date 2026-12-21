@@ -1,4 +1,4 @@
-package com.example.SpringFilters.controller;
+package com.example.SpringFilters.service;
 
 import org.springframework.stereotype.Service;
 
