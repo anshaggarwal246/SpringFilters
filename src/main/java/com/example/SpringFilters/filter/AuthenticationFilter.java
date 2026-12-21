@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.util.logging.LogRecord;
 
-@Component
+//@Component
 public class AuthenticationFilter implements Filter {
 
     @Override
