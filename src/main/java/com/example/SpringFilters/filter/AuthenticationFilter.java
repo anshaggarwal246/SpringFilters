@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.util.logging.LogRecord;
 
-@Component
+//@Component
 @Order(1)
 public class AuthenticationFilter implements Filter {
 

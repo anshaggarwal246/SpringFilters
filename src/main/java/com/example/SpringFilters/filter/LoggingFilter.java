@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.util.UUID;
 
-@Component
+//@Component
 @Order(2)
 public class LoggingFilter implements Filter {
 
@@ -44,6 +44,8 @@ public class LoggingFilter implements Filter {
 
         }
 
-
+//        we cant set headers or body or others when the request gets back to the filters
+        //we need to set it on the way
+        //cuz the request is already commited
     }
 }
