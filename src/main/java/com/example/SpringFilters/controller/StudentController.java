@@ -1,6 +1,7 @@
 package com.example.SpringFilters.controller;
 
 import com.example.SpringFilters.dto.Student;
+import com.example.SpringFilters.dto.StudentResponseDTO;
 import com.example.SpringFilters.service.StudentService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,8 +16,8 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<String> createStudent(@RequestBody Student student){
-        studentService.createStudent(student);
-        return ResponseEntity.ok("Done");
+    public ResponseEntity<StudentResponseDTO> createStudent(@RequestBody Student student){
+        StudentResponseDTO studentResponseDTO = studentService.createStudent(student);
+        return ResponseEntity.ok(studentResponseDTO);
     }
 }
