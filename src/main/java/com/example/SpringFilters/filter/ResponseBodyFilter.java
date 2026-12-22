@@ -8,7 +8,7 @@ import org.springframework.web.util.ContentCachingResponseWrapper;
 
 import java.io.IOException;
 
-@Component
+//@Component
 public class ResponseBodyFilter implements Filter {
     @Override
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException {
@@ -20,6 +20,7 @@ public class ResponseBodyFilter implements Filter {
 
         filterChain.doFilter(servletRequest, contentCachingResponseWrapper);
 
+        //but still a not good practice to modify the body after begin returned from controller
         byte[] originalBodyBytes = contentCachingResponseWrapper.getContentAsByteArray();
         String originalBody = new String(originalBodyBytes);
 
