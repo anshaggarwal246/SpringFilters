@@ -9,7 +9,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.Buffer;
 
-@Component
+//@Component
 public class RequestFilter implements Filter {
 
     @Override
